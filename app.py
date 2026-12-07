@@ -121,12 +121,12 @@ ALT_COLS = {"level": "ระดับภาษา", "text": "คำแปลท�
 
 
 def call_gemini(text, my_translation):
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=90_000))
     prompt = PROMPT.format(level=jlpt_level, n=n_words, my_ko=my_translation, jp_text=text)
     models = [model_name] + [m for m in ["gemini-3.5-flash", "gemini-3.5-flash-lite"] if m != model_name]
     last_error = None
     for model in models:
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 resp = client.models.generate_content(
                     model=model,
